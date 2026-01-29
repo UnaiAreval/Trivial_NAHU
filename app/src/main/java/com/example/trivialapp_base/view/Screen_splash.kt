@@ -34,7 +34,7 @@ fun SplashScreen(navController: NavController) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Image(
-            painter = painterResource(id = R.drawable.images),
+            painter = painterResource(id = R.drawable.funnyguy),
             contentDescription = "Logo del Trivial",
             modifier = Modifier.size(200.dp)
         )

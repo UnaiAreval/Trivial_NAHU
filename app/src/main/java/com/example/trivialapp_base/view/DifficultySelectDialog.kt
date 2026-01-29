@@ -1,5 +1,6 @@
 package com.example.trivialapp_base.view
 
+import android.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -71,7 +72,7 @@ fun DifficultyDialog(viewModel: GameViewModel, show: Boolean, onDismiss: () -> U
                             end.linkTo(difficulty.end)
                         }
                 ){
-                    Text("Seleccionar Facil", color = Color.Green)
+                    Text("Seleccionar ${DifficultyProvider.easy().difficulty}", color = DifficultyProvider.easy().color)
                 }
                 Spacer(Modifier.padding(20.dp))
                 Box(
@@ -95,7 +96,7 @@ fun DifficultyDialog(viewModel: GameViewModel, show: Boolean, onDismiss: () -> U
                             end.linkTo(difficulty.end)
                         }
                 ){
-                    Text("Seleccionar Mitja", color = Color.Yellow)
+                    Text("Seleccionar ${DifficultyProvider.midl().difficulty}", color = DifficultyProvider.midl().color)
                 }
                 Spacer(Modifier.padding(20.dp))
                 Box(
@@ -120,7 +121,12 @@ fun DifficultyDialog(viewModel: GameViewModel, show: Boolean, onDismiss: () -> U
                             end.linkTo(difficulty.end)
                         }
                 ){
-                    Text("Seleccionar Dificil \uD83D\uDC80")
+                    Text("Seleccionar ${DifficultyProvider.hard().difficulty}", color = DifficultyProvider.hard().color)
+                }
+                Box(
+
+                ){
+
                 }
             }
         }
