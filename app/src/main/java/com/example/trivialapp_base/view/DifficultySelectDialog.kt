@@ -38,7 +38,7 @@ fun DifficultyDialog(viewModel: GameViewModel, show: Boolean, onDismiss: () -> U
                     .padding(5.dp)
                     .border(width = 10.dp, color = Purple777, shape = RoundedCornerShape(20.dp))
             ) {
-                val (difficulty, easy, midl, hard) = createRefs()
+                val (difficulty, easy, midl, hard, wagh) = createRefs()
 
                 Box(
                     modifier = Modifier
@@ -116,7 +116,6 @@ fun DifficultyDialog(viewModel: GameViewModel, show: Boolean, onDismiss: () -> U
                         .padding(10.dp)
                         .constrainAs(hard){
                             top.linkTo(midl.bottom, margin = 10.dp)
-                            bottom.linkTo(parent.bottom, margin = 20.dp)
                             start.linkTo(difficulty.start)
                             end.linkTo(difficulty.end)
                         }
@@ -124,9 +123,28 @@ fun DifficultyDialog(viewModel: GameViewModel, show: Boolean, onDismiss: () -> U
                     Text("Seleccionar ${DifficultyProvider.hard().difficulty}", color = DifficultyProvider.hard().color)
                 }
                 Box(
-
+                    Modifier.clickable{
+                        viewModel.setDifficulty(DifficultyProvider.warHammer())
+                        onDismiss()
+                    }
+                        .clip(
+                            RoundedCornerShape(
+                                topStart = 15.dp,
+                                topEnd = 15.dp,
+                                bottomStart = 15.dp,
+                                bottomEnd = 15.dp
+                            )
+                        )
+                        .background(PurpleFront)
+                        .padding(10.dp)
+                        .constrainAs(wagh){
+                            top.linkTo(hard.bottom, margin = 10.dp)
+                            bottom.linkTo(parent.bottom, margin = 20.dp)
+                            start.linkTo(difficulty.start)
+                            end.linkTo(difficulty.end)
+                        }
                 ){
-
+                    Text("WAGH - HAMAAA!!!!!", color = DifficultyProvider.warHammer().color)
                 }
             }
         }
